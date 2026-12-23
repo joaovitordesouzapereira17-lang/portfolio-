@@ -17,7 +17,7 @@ export function Header({ active, menuOpen, onToggleMenu, menuButtonRef }: Props)
 
   return (
     <header className={styles.header}>
-      <a href="#inicio" className={styles.logo} aria-label={`${site.name} — voltar ao início`} data-cursor="topo">
+      <a href="#inicio" className={styles.logo} aria-label={`JV — ${site.name}, voltar ao início`} data-cursor="topo">
         <span className={styles.logoMark}>JV</span>
       </a>
 

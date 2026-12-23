@@ -86,9 +86,10 @@
 .glyph {
   position: absolute;
   right: 0;
-  top: 0.2em;
-  font-size: clamp(6rem, 3rem + 14vw, 16rem);
-  line-height: 1;
+  bottom: 0;
+  /* cabe na altura do cabeçalho: não invade a foto de capa */
+  font-size: clamp(5rem, 2rem + 11vw, 13rem);
+  line-height: 0.9;
   color: var(--accent);
   opacity: 0.9;
   pointer-events: none;
@@ -208,13 +209,17 @@
 
 /* ——— Paleta ——— */
 .palette {
-  display: grid;
-  grid-template-columns: 2fr 2fr 1fr 1fr 1fr 1fr;
+  display: flex;
   min-height: 11rem;
   border: 1.5px solid var(--ink);
 }
 
+/* proporção de uso: as duas cores principais ocupam o dobro.
+   Ao passar o mouse, a amostra apontada se abre (e as outras cedem espaço). */
 .palette li {
+  flex: 1 1 0;
+  min-width: 0;
+  transition: flex-grow 0.55s var(--ease-out);
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -228,6 +233,27 @@
   /* 19px+ em negrito conta como texto grande (contraste mínimo 3:1) */
   font-size: 1.2rem;
   line-height: 1.1;
+}
+
+.palette li:nth-child(-n + 2) {
+  flex-grow: 2;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .palette:hover li {
+    flex-grow: 1;
+  }
+  .palette li:hover {
+    flex-grow: 2.6;
+  }
+}
+
+.palette li {
+  overflow: hidden;
+}
+
+.swHex {
+  white-space: nowrap;
 }
 
 /* código da cor numa etiqueta de papel: legível sobre qualquer amostra */
@@ -249,16 +275,25 @@
 }
 
 .mascots li {
-  display: grid;
-  place-items: center;
   aspect-ratio: 1;
+  /* fio de contorno, como na paleta: o quadro creme não some no papel */
+  box-shadow: inset 0 0 0 1.5px var(--ink);
   padding: 12%;
+  overflow: hidden;
 }
 
+/* todas as poses no mesmo quadrado, sem esticar a ilustração */
 .mascots img {
-  max-height: 100%;
-  width: auto;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
+  transition: translate 0.35s var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mascots li:hover img {
+    translate: 0 -6px;
+  }
 }
 
 /* ——— Galeria assimétrica ——— */
@@ -371,6 +406,7 @@
     grid-template-columns: 1fr;
   }
   .palette {
+    display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     min-height: 0;
   }
@@ -389,6 +425,7 @@
   }
   .glyph {
     top: -0.2em;
+    bottom: auto;
     opacity: 0.35;
   }
   .insert {

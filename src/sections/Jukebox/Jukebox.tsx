@@ -217,10 +217,10 @@ export function Jukebox() {
                     className={styles.row}
                     onClick={() => j.select(i)}
                     aria-current={active ? 'true' : undefined}
-                    aria-label={`${active && j.playing ? 'Pausar' : 'Tocar'} ${t.title} — ${t.artist}`}
                     data-cursor={active && j.playing ? 'pausar' : 'tocar'}
                   >
-                    <span className={styles.rowNum}>{String(i + 1).padStart(2, '0')}</span>
+                    <span className="visually-hidden">{active && j.playing ? 'Pausar' : 'Tocar'}: </span>
+                    <span className={styles.rowNum} aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
                     <span className={styles.thumb}>
                       <Cover track={t} i={i} />
                     </span>

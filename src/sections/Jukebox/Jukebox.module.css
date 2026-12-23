@@ -67,6 +67,13 @@
   text-align: center;
 }
 
+/* a dica fica sobre a retícula: uma faixa escura garante a leitura */
+.deckHint > span:last-child {
+  padding: 0.3rem 0.6rem;
+  background: rgba(16, 16, 20, 0.72);
+  color: var(--c-paper);
+}
+
 
 @keyframes spin {
   to {

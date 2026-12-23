@@ -196,9 +196,9 @@ export function TierBoard({ tl, onInfo }: Props) {
                 e.stopPropagation();
                 zoneClick(t.id);
               }}
-              aria-label={selected ? `Colocar ${title(selected)} em ${t.id} — ${t.label}` : `Tier ${t.id} — ${t.label}`}
+              aria-label={selected ? `${t.id} ${t.label}: colocar ${title(selected)} aqui` : undefined}
             >
-              <span className={styles.letter}>{t.id}</span>
+              <span className={styles.letter}>{t.id}</span>{' '}
               <span className={styles.caption}>{t.label}</span>
             </button>
             <ul className={styles.zone}>

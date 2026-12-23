@@ -212,7 +212,7 @@ export function CoverflowCarousel({
               data-active={selected || undefined}
               data-cursor={selected ? 'abrir' : 'ver'}
               tabIndex={selected ? 0 : -1}
-              aria-label={selected ? `Abrir a ficha de ${item.title}` : `Ver ${item.title}`}
+              aria-label={selected ? `${item.title}, abrir ficha` : `Ver ${item.title}`}
               aria-current={selected ? 'true' : undefined}
               aria-hidden={hidden || undefined}
               onClick={() => {
