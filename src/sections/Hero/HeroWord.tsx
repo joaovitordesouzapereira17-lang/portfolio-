@@ -41,6 +41,7 @@ export function HeroWord({ word, delay = 0, playful = false, bleed, className }:
         <motion.span
           key={i}
           className={`${styles.letter} ${hop ? styles.letterLive : ''}`}
+          tabIndex={hop ? -1 : undefined}
           whileHover={hop ? { y: '-9%', rotate: TILT[i % TILT.length], transition: { type: 'spring', stiffness: 420, damping: 11 } } : undefined}
           whileTap={hop ? { y: '-14%', scale: 0.96, rotate: -TILT[i % TILT.length] } : undefined}
         >
