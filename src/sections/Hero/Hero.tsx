@@ -1,16 +1,16 @@
 import { useRef, useState, type PointerEvent } from 'react';
-import { motion, useMotionValue, useSpring, useTransform, useReducedMotion } from 'motion/react';
+import { motion, useMotionValue, useSpring, useTransform, useReducedMotion, useScroll } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 import { site } from '../../data/site';
 import { sections, sectionMeta } from '../../data/sections';
 import { useFinePointer } from '../../hooks/useMediaQuery';
-import { MaskText } from '../../components/ui/MaskText';
 import { RetroWindow } from '../../components/ui/RetroWindow';
 import { Sticker } from '../../components/ui/Sticker';
 import { Marquee } from '../../components/ui/Marquee';
 import { CropMarks } from '../../components/decor/CropMarks';
 import { FloatingSticker } from '../../components/stickers/FloatingSticker';
 import { fadeUp, pasteIn, enter } from '../../lib/motion';
+import { HeroWord } from './HeroWord';
 import styles from './Hero.module.css';
 
 /**
@@ -37,6 +37,11 @@ export function Hero() {
   const deepY = useTransform(sy, [-1, 1], [12, -12]);
   const nearX = useTransform(sx, [-1, 1], [-30, 30]);
   const nearY = useTransform(sy, [-1, 1], [-20, 20]);
+
+  // ao sair da folha de rosto, as duas palavras se afastam (só com mouse e movimento liberado)
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
+  const splitL = useTransform(scrollYProgress, [0, 1], ['0vw', '-9vw']);
+  const splitR = useTransform(scrollYProgress, [0, 1], ['0vw', '12vw']);
 
   const [coords, setCoords] = useState({ x: 0, y: 0 });
 
@@ -91,19 +96,25 @@ export function Hero() {
       <h1 id="hero-title" className={styles.name}>
         <span className="visually-hidden">{site.name}</span>
 
-        <span className={styles.first} aria-hidden="true">
-          <MaskText lines={[site.firstName.toUpperCase()]} onView={false} offset={2} bleed="0.32em" />
-        </span>
+        <motion.span className={styles.first} aria-hidden="true" style={interactive ? { x: splitL } : undefined}>
+          <HeroWord word={site.firstName.toUpperCase()} delay={0.15} bleed="0.32em" playful />
+        </motion.span>
 
-        <span className={styles.lastWrap} aria-hidden="true">
-          {/* cópia vermelha fora de registro */}
+        <motion.span className={styles.lastWrap} aria-hidden="true" style={interactive ? { x: splitR } : undefined}>
+          {/* cópia vermelha fora de registro: chega desalinhada e "encaixa" no lugar */}
           <motion.span className={styles.lastGhost} style={interactive ? { x: misX, y: misY } : undefined}>
-            <MaskText lines={[site.lastName.toUpperCase()]} onView={false} offset={4} />
+            <motion.span
+              className={styles.ghostIn}
+              initial={enter({ x: '0.22em', y: '-0.12em' })}
+              animate={{ x: 0, y: 0, transition: { delay: 1.05, type: 'spring', stiffness: 260, damping: 12 } }}
+            >
+              <HeroWord word={site.lastName.toUpperCase()} delay={0.45} />
+            </motion.span>
           </motion.span>
           <span className={styles.last}>
-            <MaskText lines={[site.lastName.toUpperCase()]} onView={false} offset={4} />
+            <HeroWord word={site.lastName.toUpperCase()} delay={0.45} playful />
           </span>
-        </span>
+        </motion.span>
       </h1>
 
       {/* ——— Áreas de atuação (índice a/b/c) ——— */}

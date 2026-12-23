@@ -403,3 +403,51 @@
     width: 7rem;
   }
 }
+
+/* ——— Letras do nome (HeroWord) ——— */
+.word {
+  display: flex;
+  white-space: nowrap;
+}
+
+.letter {
+  display: inline-block;
+  transform-origin: 50% 90%;
+}
+
+/* o h1 ignora o cursor (a janela é arrastável por cima); só as letras do cartaz respondem */
+.letterLive {
+  pointer-events: auto;
+  cursor: default;
+}
+
+.letterMask {
+  display: block;
+  overflow: hidden;
+  padding-top: 0.14em;
+  margin-top: -0.14em;
+}
+
+.letterInk {
+  display: block;
+  will-change: transform;
+}
+
+.ghostIn {
+  display: block;
+}
+
+/* contorno que se preenche sob o cursor */
+.last .letterInk {
+  transition: color 0.25s var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .last .letterLive:hover .letterInk {
+    color: var(--c-paper);
+  }
+  .first .letterLive:hover .letterInk {
+    color: var(--c-red);
+    transition: color 0.15s;
+  }
+}
